@@ -142,8 +142,10 @@ div[data-testid="stAlert"] {
 def get_connection():
     return sqlite3.connect(DB_NAME, check_same_thread=False)
 
+
 def init_database():
     with get_connection() as conn:
+
         conn.execute("""
             CREATE TABLE IF NOT EXISTS analyses (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -160,7 +162,38 @@ def init_database():
                 reason TEXT
             )
         """)
+
+        # Check existing database columns
+        existing_columns = {
+            row[1]
+            for row in conn.execute(
+                "PRAGMA table_info(analyses)"
+            ).fetchall()
+        }
+
+        # Add missing columns without deleting existing data
+        required_columns = {
+            "created_at": "TEXT",
+            "variant_name": "TEXT",
+            "gene": "TEXT",
+            "transcript": "TEXT",
+            "hgvs": "TEXT",
+            "classification": "TEXT",
+            "evidence_counts": "TEXT",
+            "selected_criteria": "TEXT",
+            "evidence_notes": "TEXT",
+            "matched_rules": "TEXT",
+            "reason": "TEXT"
+        }
+
+        for column, data_type in required_columns.items():
+            if column not in existing_columns:
+                conn.execute(
+                    f"ALTER TABLE analyses ADD COLUMN {column} {data_type}"
+                )
+
         conn.commit()
+
 
 def save_record(record):
     with get_connection() as conn:
