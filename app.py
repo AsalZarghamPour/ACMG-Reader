@@ -13,22 +13,90 @@ st.set_page_config(
     layout="wide"
 )
 
+
 st.markdown("""
 <style>
+
+/* Main application */
 .stApp {
-    background-color: #faf8ff;
+    background-color: #FBF9FF;
+    color: #29243A;
 }
-h1, h2, h3 {
-    color: #54258a;
+
+/* Main content */
+.block-container {
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+    max-width: 1200px;
 }
-div.stButton > button {
-    background-color: #7138a8;
-    color: white;
-    border-radius: 10px;
-    border: none;
+
+/* Headings */
+h1, h2, h3, h4 {
+    color: #68419A !important;
+    font-weight: 700 !important;
 }
+
+/* All regular text */
+p, label, li, .stMarkdown {
+    color: #29243A;
+}
+
+/* Input fields */
+.stTextInput input {
+    background-color: #FFFFFF !important;
+    color: #29243A !important;
+    border: 1px solid #D8C9E8 !important;
+    border-radius: 10px !important;
+}
+
+/* Buttons */
+.stButton > button {
+    background-color: #68419A !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    padding: 0.6rem 1rem !important;
+}
+
+.stButton > button:hover {
+    background-color: #503078 !important;
+    border: none !important;
+}
+
+/* Expanders */
+div[data-testid="stExpander"] {
+    background-color: #FFFFFF;
+    border: 1px solid #E2D7ED;
+    border-radius: 12px;
+}
+
+/* Checkboxes */
+.stCheckbox label {
+    color: #29243A !important;
+}
+
+/* Metric cards */
+div[data-testid="stMetric"] {
+    background-color: #F0EAF8;
+    border: 1px solid #E2D7ED;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+/* Alerts */
+div[data-testid="stAlert"] {
+    border-radius: 12px;
+}
+
+/* Sidebar */
+section[data-testid="stSidebar"] {
+    background-color: #F0EAF8;
+}
+
 </style>
 """, unsafe_allow_html=True)
+
 
 st.title("🧬 ACMG Reader")
 st.caption("ACMG/AMP Evidence Classification Tool")
